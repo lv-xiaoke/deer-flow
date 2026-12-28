@@ -973,7 +973,7 @@ printf '%s\\n' "$@" > "$CAPTURE_COMPOSE_ARGS"
     if profile_kind in selectors:
         env["DEER_FLOW_COMPOSE_ENV_FILE"] = selectors[profile_kind]
 
-    started = subprocess.run([BASH_EXECUTABLE, "./scripts/deploy.sh", "start"], cwd=worktree, env=env, capture_output=True, text=True, check=True, timeout=10)
+    started = subprocess.run([BASH_EXECUTABLE, "./scripts/deploy.sh", "start"], cwd=worktree, env=env, capture_output=True, encoding="utf-8", check=True, timeout=10)
     startup_args = capture_args.read_text(encoding="utf-8").splitlines()
     assert "up" in startup_args
     (command,) = (line.strip() for line in started.stdout.splitlines() if "make prod-logs" in line)
